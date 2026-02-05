@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://c26lqfsnnyqv6"]
+
+[ext_resource type="Script" uid="uid://bggcdnrumoaxk" path="res://aura_sphere.gd" id="1_v66lu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vquhq"]
+albedo_color = Color(0.039215688, 0.4627451, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.34117648, 0.8352941, 1)
+emission_energy_multiplier = 4.09
+
+[sub_resource type="SphereMesh" id="SphereMesh_v66lu"]
+material = SubResource("StandardMaterial3D_vquhq")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1doxt"]
+
+[node name="AuraSphere" type="Area3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_v66lu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_v66lu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)
+shape = SubResource("SphereShape3D_1doxt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

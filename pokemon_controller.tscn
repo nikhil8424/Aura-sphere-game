@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://cxpvqtn3ajxuq"]
+
+[ext_resource type="Script" uid="uid://dbirqokexc50l" path="res://pokemon_controller.gd" id="1_75pfp"]
+[ext_resource type="PackedScene" uid="uid://bmycbrkkoieft" path="res://fuecoco.tscn" id="2_fv0f7"]
+[ext_resource type="PackedScene" uid="uid://clcsyr6ud2xb6" path="res://crocalor.tscn" id="3_r5qhc"]
+[ext_resource type="PackedScene" uid="uid://c5ylovujthb6v" path="res://skeledirge.tscn" id="4_fv0f7"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fv0f7"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 1, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r5qhc"]
+size = Vector3(0.59, 0.59, 0.59)
+
+[node name="PokemonController" type="Node3D" node_paths=PackedStringArray("particles", "flash_overlay")]
+script = ExtResource("1_75pfp")
+pokemon_stages = Array[PackedScene]([ExtResource("2_fv0f7"), ExtResource("3_r5qhc"), ExtResource("4_fv0f7")])
+particles = NodePath("GPUParticles3D")
+flash_overlay = NodePath("CanvasLayer/FlashOverlay")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="FlashOverlay" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.472797, -1.7614975)
+emitting = false
+amount = 61
+one_shot = true
+explosiveness = 0.13
+randomness = 0.25
+process_material = SubResource("ParticleProcessMaterial_fv0f7")
+draw_pass_1 = SubResource("BoxMesh_r5qhc")

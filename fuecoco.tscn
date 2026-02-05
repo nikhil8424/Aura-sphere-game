@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmycbrkkoieft"]
+
+[ext_resource type="Script" uid="uid://cj6b5hr0kpasg" path="res://fuecoco.gd" id="1_4kxnn"]
+[ext_resource type="PackedScene" uid="uid://boyh0mxfbqrxr" path="res://fuecoco_sv.glb" id="1_m48cl"]
+
+[node name="fuecoco" type="CharacterBody3D"]
+script = ExtResource("1_4kxnn")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_m48cl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12309575, -0.22931707, 0.18609047)
+
+[editable path="Sketchfab_Scene"]

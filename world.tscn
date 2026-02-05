@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://cs68a051dbsru"]
+
+[ext_resource type="PackedScene" uid="uid://b6xtk6t3pjvbw" path="res://lucario.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://lulu3ydqpyes" path="res://RockPath_Round_Wide.fbx" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bf7p5utrimm3u" path="res://land.glb" id="3_tlwt5"]
+
+[node name="world" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1021576e-05, 0.015831292, -0.004247308)
+use_collision = true
+size = Vector3(33.42, 0.1, 22.335)
+
+[node name="lucario" parent="." instance=ExtResource("1_f3sb7")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.7723458, 0, -0.63520235, 0, 1, 0, 0.63520235, 0, -0.7723458, -1.1416519, 0.5983196, -0.5432808)
+
+[node name="RockPath_Round_Wide" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6755981, 0.06375806, -1.167118)
+
+[node name="RockPath_Round_Wide2" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3638902, 0.0637583, 0.088968396)
+
+[node name="RockPath_Round_Wide3" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6516523, 0.0637583, 0.088968396)
+
+[node name="RockPath_Round_Wide4" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.747224, 0.0637583, 0.088968396)
+
+[node name="RockPath_Round_Wide5" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.747224, 0.0637583, 2.1179013)
+
+[node name="RockPath_Round_Wide6" parent="." instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4322028, 0.0637583, 2.0986454)
+
+[node name="land2" parent="." instance=ExtResource("3_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.185626, 0.33139852, 3.31218)
